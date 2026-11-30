@@ -1,0 +1,13 @@
+project: savantenvs/Seamly2D
+target: fuzz_measurements_converter
+duration: 1200
+
+cmds:
+  - cmd: /mayhem/mayhem/bin/fuzz_measurements_converter
+    libfuzzer: true
+    timeout: 5
+    env:
+      QT_QPA_PLATFORM: offscreen
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_measurements_converter/testsuite
